@@ -1,3 +1,4 @@
+tap "arturoabrilm/versions"
 tap "dbt-labs/dbt", trusted: { formulae: ["dbt-core"] }
 tap "dimentium/autoraise"
 tap "hashicorp/tap"
@@ -8,6 +9,8 @@ brew "argo"
 brew "sqlite"
 # Official Amazon AWS command-line interface
 brew "awscli"
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Cross-platform make
@@ -80,6 +83,8 @@ brew "uv"
 brew "vim"
 # Generator for LS_COLORS with support for multiple color themes
 brew "vivid"
+# XML command-line utilities
+brew "xmlstarlet"
 # Compression and file packaging/archive utility
 brew "zip"
 # Shell extension to navigate your filesystem faster
@@ -118,11 +123,7 @@ cask "slack"
 # Video communication and virtual meeting platform
 cask "zoom"
 uv "basedpyright"
-uv "black"
-uv "isort"
 uv "markitdown"
 uv "openlineage-dbt"
-uv "pyright"
-uv "ruff"
 npm "@agentclientprotocol/claude-agent-acp"
 npm "@agentclientprotocol/codex-acp"

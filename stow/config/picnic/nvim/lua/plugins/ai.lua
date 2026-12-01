@@ -20,9 +20,9 @@ return {
       -- or export CLAUDE_CODE_OAUTH_TOKEN in the shell (never commit it).
       -- inline/cmd/background interactions default to the copilot adapter and are left unused.
       interactions = {
-        chat = { adapter = "claude_code" },
+        chat = { adapter = "codex" },
         cli = {
-          agent = "claude_code",
+          agent = "codex",
           agents = {
             claude_code = { cmd = "claude", args = {}, description = "Claude Code CLI" },
             codex = { cmd = "codex", args = {}, description = "OpenAI Codex CLI" },
