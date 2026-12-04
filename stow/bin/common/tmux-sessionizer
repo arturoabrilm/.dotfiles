@@ -5,7 +5,15 @@ set -eu
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$(find "$HOME" -mindepth 0 -maxdepth 3 -type d 2> /dev/null | fzf)
+    selected=$(find "$HOME" \
+        -mindepth 0 \
+        -maxdepth 3 \
+        -type d \
+        -not -wholename "$HOME/.*" \
+        -o -wholename "$HOME/.local/*" \
+        -o -wholename "$HOME/.config/*" \
+        -o -wholename "$HOME/.dotfiles/*" \
+        2> /dev/null | fzf)
 fi
 
 
