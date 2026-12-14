@@ -4,6 +4,7 @@ map("n", "<Esc>", "<cmd>nohlsearch<cr>")
 map("n", "<leader>w", "<cmd>write<cr>", { desc = "Write" })
 map("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "<leader>Q", "<cmd>q<cr>", { desc = "Force quit" })
+map("n", "<leader>yp", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "Copy current file path" })
 map("v", "<C-c>", '"+y', { desc = "Copy to clipboard" })
 map("n", "i", "zzi", { desc = "Center line and insert" })
 

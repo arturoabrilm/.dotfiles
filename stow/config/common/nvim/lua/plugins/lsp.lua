@@ -1,10 +1,3 @@
--- Resolve the project's python interpreter (uv/poetry/venv) for basedpyright.
-local function project_python(root)
-  local venv = root and (root .. "/.venv/bin/python")
-  if venv and vim.uv.fs_stat(venv) then return venv end
-  if vim.env.VIRTUAL_ENV then return vim.env.VIRTUAL_ENV .. "/bin/python" end
-end
-
 return {
   {
     "neovim/nvim-lspconfig",
@@ -15,30 +8,12 @@ return {
         capabilities = require("blink.cmp").get_lsp_capabilities(),
       })
 
-      vim.lsp.config("basedpyright", {
-        before_init = function(_, config)
-          local py = project_python(config.root_dir)
-          if py then
-            config.settings = vim.tbl_deep_extend("force", config.settings or {}, {
-              python = { pythonPath = py },
-            })
-          end
-        end,
-        settings = {
-          basedpyright = {
-            -- ruff does linting/import sorting; keep pyright for types/navigation
-            disableOrganizeImports = true,
-            analysis = { typeCheckingMode = "standard" },
-          },
-        },
-      })
-
-      -- ruff: diagnostics + code actions; hover is left to basedpyright
+      -- Ruff handles linting and code actions; ty handles types and hover.
       vim.lsp.config("ruff", {
         on_attach = function(client) client.server_capabilities.hoverProvider = false end,
       })
 
-      vim.lsp.enable({ "basedpyright", "ruff" })
+      vim.lsp.enable({ "ty", "ruff" })
 
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(ev)

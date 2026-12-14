@@ -8,6 +8,7 @@ return {
       { "<leader>aa", "<cmd>CodeCompanionChat Toggle<cr>", mode = { "n", "v" }, desc = "AI chat toggle" },
       { "<leader>as", "<cmd>CodeCompanionChat Add<cr>", mode = "v", desc = "AI chat add selection" },
       { "<leader>ap", "<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "AI actions" },
+      { "<leader>ai", ":CodeCompanion adapter=codex<Space>", mode = "x", desc = "AI inline prompt with Codex" },
       -- CLI agent (claude in a terminal split). Not <LocalLeader>c*: it equals <leader> here and clashes with <leader>ca.
       { "<leader>ao", function() require("codecompanion").toggle() end, desc = "AI CLI/chat toggle" },
       { "<leader>an", "<cmd>CodeCompanionCLI<cr>", desc = "AI CLI new agent" },
@@ -18,9 +19,10 @@ return {
     opts = {
       -- Claude Code over ACP (needs `claude-agent-acp` on PATH); auth reuses the `claude` login,
       -- or export CLAUDE_CODE_OAUTH_TOKEN in the shell (never commit it).
-      -- inline/cmd/background interactions default to the copilot adapter and are left unused.
+      -- Inline prompts reuse the Codex ACP adapter and its ChatGPT login.
       interactions = {
         chat = { adapter = "codex" },
+        inline = { adapter = "codex" },
         cli = {
           agent = "codex",
           agents = {
