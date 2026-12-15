@@ -27,3 +27,16 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end
   end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = aug,
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+
+    local undo = vim.b.undo_ftplugin
+    local reset = "setlocal wrap< linebreak<"
+    vim.b.undo_ftplugin = undo and (undo .. " | " .. reset) or reset
+  end,
+})
